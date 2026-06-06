@@ -1,0 +1,79 @@
+import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
+
+const StudentItem = ({ name, onDelete }) => {
+  return (
+    <li>
+      {name}
+      <button onClick={() => onDelete(name)}>Delete</button>
+    </li>
+  );
+};
+
+function StudentDashboard() {
+  const [students, setStudents] = useState(["John", "Alice"]);
+  const [studentName, setStudentName] = useState("");
+
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    inputRef.current.focus();
+  }, []);
+
+  useEffect(() => {
+    document.title = `Students: ${students.length}`;
+  }, [students]);
+
+  const addStudent = () => {
+    if (studentName.trim() !== "") {
+      setStudents([...students, studentName]);
+      setStudentName("");
+    }
+  };
+
+  const deleteStudent = useCallback((name) => {
+    setStudents((prev) => prev.filter((student) => student !== name));
+  }, []);
+
+  const totalStudents = useMemo(() => {
+    return students.length;
+  }, [students]);
+
+  const totalCharacters = useMemo(() => {
+    return students.reduce((sum, student) => sum + student.length, 0);
+  }, [students]);
+
+  return (
+    <div>
+      <h2>Student Management Dashboard</h2>
+
+      <input
+        ref={inputRef}
+        type="text"
+        value={studentName}
+        onChange={(e) => setStudentName(e.target.value)}
+        placeholder="Enter Student Name"
+      />
+
+      <button onClick={addStudent}>Add Student</button>
+
+      <button onClick={() => inputRef.current.focus()}>
+        Focus Input
+      </button>
+
+      <h3>Total Students: {totalStudents}</h3>
+      <h3>Total Characters: {totalCharacters}</h3>
+
+      <ul>
+        {students.map((student, index) => (
+          <StudentItem
+            key={index}
+            name={student}
+            onDelete={deleteStudent}
+          />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default StudentDashboard;

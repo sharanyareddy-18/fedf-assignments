@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Library System</title>
+</head>
+<body>
+
+<h2>Library Book Management</h2>
+
+<button onclick="getBooks()">Show Books</button>
+<button onclick="addBook()">Add Book</button>
+<button onclick="updateBook()">Update Book</button>
+<button onclick="deleteBook()">Delete Book</button>
+
+<pre id="output"></pre>
+
+<script>
+const output = document.getElementById("output");
+
+// GET BOOKS
+function getBooks() {
+  fetch("https://jsonplaceholder.typicode.com/posts")
+    .then(res => res.json())
+    .then(data => output.textContent = JSON.stringify(data.slice(0,5), null, 2))
+    .catch(err => output.textContent = err);
+}
+
+// ADD BOOK
+function addBook() {
+  fetch("https://jsonplaceholder.typicode.com/posts", {
+    method: "POST",
+    body: JSON.stringify({
+      title: "New Book",
+      body: "Science Fiction"
+    }),
+    headers: { "Content-Type": "application/json" }
+  })
+  .then(res => res.json())
+  .then(data => output.textContent = JSON.stringify(data, null, 2))
+  .catch(err => output.textContent = err);
+}
+
+// UPDATE BOOK
+function updateBook() {
+  fetch("https://jsonplaceholder.typicode.com/posts/1", {
+    method: "PUT",
+    body: JSON.stringify({
+      title: "Updated Book"
+    }),
+    headers: { "Content-Type": "application/json" }
+  })
+  .then(res => res.json())
+  .then(data => output.textContent = JSON.stringify(data, null, 2))
+  .catch(err => output.textContent = err);
+}
+
+// DELETE BOOK
+function deleteBook() {
+  fetch("https://jsonplaceholder.typicode.com/posts/1", {
+    method: "DELETE"
+  })
+  .then(() => output.textContent = "Book Deleted Successfully")
+  .catch(err => output.textContent = err);
+}
+</script>
+
+</body>
+</html>

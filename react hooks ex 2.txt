@@ -1,0 +1,79 @@
+import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
+
+const ProductItem = ({ product, removeProduct }) => {
+  return (
+    <li>
+      {product.name} - ₹{product.price}
+      <button onClick={() => removeProduct(product.name)}>
+        Remove
+      </button>
+    </li>
+  );
+};
+
+function ProductSearch() {
+  const [products, setProducts] = useState([
+    { name: "Laptop", price: 50000 },
+    { name: "Mobile", price: 20000 },
+    { name: "Headphones", price: 3000 },
+  ]);
+
+  const [search, setSearch] = useState("");
+
+  const searchRef = useRef(null);
+
+  useEffect(() => {
+    document.title = `Search: ${search}`;
+  }, [search]);
+
+  const filteredProducts = useMemo(() => {
+    return products.filter((product) =>
+      product.name.toLowerCase().includes(search.toLowerCase())
+    );
+  }, [products, search]);
+
+  const totalPrice = useMemo(() => {
+    return filteredProducts.reduce(
+      (sum, product) => sum + product.price,
+      0
+    );
+  }, [filteredProducts]);
+
+  const removeProduct = useCallback((name) => {
+    setProducts((prev) =>
+      prev.filter((product) => product.name !== name)
+    );
+  }, []);
+
+  return (
+    <div>
+      <h2>Product Search and Price Calculator</h2>
+
+      <input
+        ref={searchRef}
+        type="text"
+        placeholder="Search Product"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+      <button onClick={() => searchRef.current.focus()}>
+        Focus Search
+      </button>
+
+      <h3>Total Price: ₹{totalPrice}</h3>
+
+      <ul>
+        {filteredProducts.map((product, index) => (
+          <ProductItem
+            key={index}
+            product={product}
+            removeProduct={removeProduct}
+          />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default ProductSearch;

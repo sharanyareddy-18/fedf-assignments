@@ -1,0 +1,76 @@
+import { useState } from "react";
+
+export default function App() {
+  const [num1, setNum1] = useState("");
+  const [num2, setNum2] = useState("");
+  const [result, setResult] = useState("");
+
+  const add = () => setResult(Number(num1) + Number(num2));
+  const sub = () => setResult(Number(num1) - Number(num2));
+  const mul = () => setResult(Number(num1) * Number(num2));
+
+  const div = () => {
+    if (num2 === "0") {
+      setResult("Cannot divide by 0");
+    } else {
+      setResult(Number(num1) / Number(num2));
+    }
+  };
+
+  const clear = () => {
+    setNum1("");
+    setNum2("");
+    setResult("");
+  };
+
+  return (
+    <div style={styles.container}>
+      <h2>React Arithmetic Calculator</h2>
+
+      <input
+        type="number"
+        placeholder="Enter Number 1"
+        value={num1}
+        onChange={(e) => setNum1(e.target.value)}
+        style={styles.input}
+      />
+
+      <input
+        type="number"
+        placeholder="Enter Number 2"
+        value={num2}
+        onChange={(e) => setNum2(e.target.value)}
+        style={styles.input}
+      />
+
+      <div>
+        <button onClick={add} style={styles.button}>Add</button>
+        <button onClick={sub} style={styles.button}>Subtract</button>
+        <button onClick={mul} style={styles.button}>Multiply</button>
+        <button onClick={div} style={styles.button}>Divide</button>
+        <button onClick={clear} style={styles.button}>Clear</button>
+      </div>
+
+      <h3>Result: {result}</h3>
+    </div>
+  );
+}
+
+const styles = {
+  container: {
+    textAlign: "center",
+    marginTop: "60px",
+    fontFamily: "Arial"
+  },
+  input: {
+    display: "block",
+    margin: "10px auto",
+    padding: "10px",
+    width: "200px"
+  },
+  button: {
+    margin: "5px",
+    padding: "10px 15px",
+    cursor: "pointer"
+  }
+};

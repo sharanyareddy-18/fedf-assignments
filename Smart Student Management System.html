@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Management System</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 20px;
+    }
+
+    button {
+      margin: 5px;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    pre {
+      background: #f4f4f4;
+      padding: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Smart Student Management System</h2>
+
+  <button onclick="displayStudents()">Display Students</button>
+  <button onclick="averageMarks()">Average Marks</button>
+  <button onclick="topStudents()">Top Students</button>
+  <button onclick="departmentCount()">Department Count</button>
+  <button onclick="countVowels()">Vowel Count</button>
+
+  <pre id="output"></pre>
+
+  <script>
+    // Student Data
+    const students = [
+      { id: 1, name: "Aarav", marks: 85, department: "CSE", attendance: 90 },
+      { id: 2, name: "Divya", marks: 72, department: "ECE", attendance: 88 },
+      { id: 3, name: "Rahul", marks: 95, department: "CSE", attendance: 92 },
+      { id: 4, name: "Sneha", marks: 65, department: "MECH", attendance: 80 },
+      { id: 5, name: "Kiran", marks: 78, department: "ECE", attendance: 85 }
+    ];
+
+    const output = document.getElementById("output");
+
+    // 1. Display Students
+    function displayStudents() {
+      let text = "";
+
+      for (let student of students) {
+        for (let key in student) {
+          text += `${key}: ${student[key]}\n`;
+        }
+        text += "---------------------\n";
+      }
+
+      output.textContent = text;
+    }
+
+    // 2. Average Marks
+    function averageMarks() {
+      let sum = 0;
+
+      for (let s of students) {
+        sum += s.marks;
+      }
+
+      let avg = sum / students.length;
+
+      output.textContent = "Average Marks: " + avg.toFixed(2);
+    }
+
+    // 3. Top Students (>75)
+    function topStudents() {
+      let result = students
+        .filter(s => s.marks > 75)
+        .map(s => s.name);
+
+      output.textContent = "Top Students: " + result.join(", ");
+    }
+
+    // 4. Department-wise Count
+    function departmentCount() {
+      let dept = {};
+
+      for (let s of students) {
+        if (dept[s.department]) {
+          dept[s.department]++;
+        } else {
+          dept[s.department] = 1;
+        }
+      }
+
+      let text = "";
+      for (let key in dept) {
+        text += `${key}: ${dept[key]}\n`;
+      }
+
+      output.textContent = text;
+    }
+
+    // 5. Count vowels in names
+    function countVowels() {
+      let vowels = "aeiouAEIOU";
+      let count = 0;
+
+      for (let s of students) {
+        for (let ch of s.name) {
+          if (vowels.includes(ch)) {
+            count++;
+          }
+        }
+      }
+
+      output.textContent = "Total Vowels in Names: " + count;
+    }
+
+  </script>
+
+</body>
+</html>

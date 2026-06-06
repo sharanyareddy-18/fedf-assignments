@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Book Management</title>
+</head>
+<body>
+    <h2>Library Book Management System</h2>
+    <div id="output"></div>
+
+    <script>
+        class Book {
+            constructor(title, author, price, ...extraPrices) {
+                this.title = title;
+                this.author = author;
+                this.price = price;
+                this.extraPrices = extraPrices;
+            }
+
+            calculateFinalPrice = () => {
+                return this.price + this.extraPrices.reduce((sum, p) => sum + p, 0);
+            };
+        }
+
+        const book1 = new Book("JavaScript Basics", "John Smith", 500, 50, 30);
+        const book2 = new Book("Python Guide", "David Lee", 600, 40, 20);
+
+        const books = [book1, book2];
+
+        let result = "";
+
+        books.forEach(book => {
+            const { title, author } = book; // Destructuring
+
+            result += `
+                <p>
+                <b>Title:</b> ${title}<br>
+                <b>Author:</b> ${author}<br>
+                <b>Final Price:</b> ₹${book.calculateFinalPrice()}
+                </p>
+                <hr>
+            `;
+        });
+
+        document.getElementById("output").innerHTML = result;
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result Processing</title>
+</head>
+<body>
+    <h2>Student Result Processing System</h2>
+    <div id="output"></div>
+
+    <script>
+        class Student {
+            constructor(name, marks) {
+                this.name = name;
+                this.marks = marks;
+            }
+
+            totalMarks = () => {
+                return this.marks.reduce((sum, mark) => sum + mark, 0);
+            };
+
+            averageMarks = () => {
+                return (this.totalMarks() / this.marks.length).toFixed(2);
+            };
+        }
+
+        const sem1 = [80, 75, 90];
+        const sem2 = [85, 88, 92];
+
+        const allMarks = [...sem1, ...sem2]; // Spread Operator
+
+        const student1 = new Student("Anthony", allMarks);
+
+        const { name, marks } = student1; // Destructuring
+
+        document.getElementById("output").innerHTML = `
+            <p>
+            <b>Name:</b> ${name}<br>
+            <b>Marks:</b> ${marks.join(", ")}<br>
+            <b>Total:</b> ${student1.totalMarks()}<br>
+            <b>Average:</b> ${student1.averageMarks()}
+            </p>
+        `;
+    </script>
+</body>
+</html>

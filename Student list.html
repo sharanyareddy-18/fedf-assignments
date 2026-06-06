@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student List - DOM vs Virtual DOM</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    button { margin: 5px; padding: 8px; }
+  </style>
+</head>
+
+<body>
+
+  <h2>Student Records</h2>
+
+  <button onclick="renderDirectDOM()">Direct DOM Render</button>
+  <button onclick="renderVirtualDOM()">Virtual DOM Render</button>
+
+  <ul id="studentList"></ul>
+
+  <script>
+    // Initial 10 students
+    let students = [
+      "Aarav", "Divya", "Rahul", "Sneha", "Kiran",
+      "Meena", "John", "Priya", "Vikram", "Anita"
+    ];
+
+    // Modify 1-2 students
+    students[2] = "Rohan";   // Rahul changed
+    students[7] = "Pooja";   // Priya changed
+
+    // -------------------------
+    // 1. DIRECT DOM APPROACH
+    // -------------------------
+    function renderDirectDOM() {
+      const list = document.getElementById("studentList");
+      list.innerHTML = ""; // re-render everything
+
+      for (let i = 0; i < students.length; i++) {
+        const li = document.createElement("li");
+        li.textContent = students[i];
+        list.appendChild(li);
+      }
+    }
+
+    // -------------------------
+    // 2. VIRTUAL DOM SIMULATION
+    // -------------------------
+    let oldVirtualDOM = [];
+
+    function renderVirtualDOM() {
+      const list = document.getElementById("studentList");
+
+      // create new virtual DOM
+      let newVirtualDOM = [...students];
+
+      for (let i = 0; i < newVirtualDOM.length; i++) {
+        // update only changed nodes
+        if (newVirtualDOM[i] !== oldVirtualDOM[i]) {
+          let li = list.children[i];
+
+          if (!li) {
+            li = document.createElement("li");
+            list.appendChild(li);
+          }
+
+          li.textContent = newVirtualDOM[i];
+        }
+      }
+
+      oldVirtualDOM = newVirtualDOM;
+    }
+
+  </script>
+
+</body>
+</html>
